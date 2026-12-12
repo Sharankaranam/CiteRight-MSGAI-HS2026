@@ -1,0 +1,99 @@
+{
+  "zero_shot_val": {
+    "n": 268,
+    "share_supported": 0.417910447761194,
+    "balanced_accuracy": 0.832760989010989,
+    "macro_f1": 0.841109859488943,
+    "unsupported_precision": 0.8258426966292135,
+    "unsupported_recall": 0.9423076923076923,
+    "auroc": 0.9416208791208791
+  },
+  "history": [
+    {
+      "at": "epoch 0.5",
+      "train_loss": 0.4796371750063283,
+      "val": {
+        "n": 268,
+        "share_supported": 0.417910447761194,
+        "balanced_accuracy": 0.9315476190476191,
+        "macro_f1": 0.9277269178908523,
+        "unsupported_precision": 0.959731543624161,
+        "unsupported_recall": 0.9166666666666666,
+        "auroc": 0.981856684981685
+      },
+      "parts": {
+        "synthetic": 0.9492753623188406,
+        "scifact_holdout": 0.9178981937602627
+      },
+      "threshold": 0.825
+    },
+    {
+      "at": "epoch 1",
+      "train_loss": 0.3606672782019881,
+      "val": {
+        "n": 268,
+        "share_supported": 0.417910447761194,
+        "balanced_accuracy": 0.9308608058608059,
+        "macro_f1": 0.9242937853107345,
+        "unsupported_precision": 0.9722222222222222,
+        "unsupported_recall": 0.8974358974358975,
+        "auroc": 0.9843177655677655
+      },
+      "parts": {
+        "synthetic": 0.9492753623188406,
+        "scifact_holdout": 0.9165298303229338
+      },
+      "threshold": 0.39999999999999997
+    },
+    {
+      "at": "epoch 1.5",
+      "train_loss": 0.09786138802691513,
+      "val": {
+        "n": 268,
+        "share_supported": 0.417910447761194,
+        "balanced_accuracy": 0.9443681318681318,
+        "macro_f1": 0.9426885077627134,
+        "unsupported_precision": 0.9607843137254902,
+        "unsupported_recall": 0.9423076923076923,
+        "auroc": 0.9849473443223443
+      },
+      "parts": {
+        "synthetic": 0.9782608695652174,
+        "scifact_holdout": 0.9178981937602627
+      },
+      "threshold": 0.675
+    },
+    {
+      "at": "epoch 2",
+      "train_loss": 0.08570997709876155,
+      "val": {
+        "n": 268,
+        "share_supported": 0.417910447761194,
+        "balanced_accuracy": 0.9443681318681318,
+        "macro_f1": 0.9426885077627134,
+        "unsupported_precision": 0.9607843137254902,
+        "unsupported_recall": 0.9423076923076923,
+        "auroc": 0.9848901098901099
+      },
+      "parts": {
+        "synthetic": 0.9782608695652174,
+        "scifact_holdout": 0.9178981937602627
+      },
+      "threshold": 0.35
+    }
+  ],
+  "minutes": 50.12893949747085,
+  "gpu": "Tesla T4",
+  "peak_gpu_gb": 5.817197568,
+  "settings": {
+    "epochs": 2,
+    "batch": 16,
+    "lr": 0.0002,
+    "r": 16,
+    "alpha": 32,
+    "n_train": 1334,
+    "n_val": 268,
+    "n_scifact_train": 434,
+    "n_scifact_holdout": 150
+  }
+}

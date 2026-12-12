@@ -1,0 +1,1 @@
+{"threshold": 0.675, "val_balanced_accuracy": 0.9443681318681318, "at": "epoch 1.5", "parts": {"synthetic": 0.9782608695652174, "scifact_holdout": 0.9178981937602627}, "base": "4bit", "version": "v2"}

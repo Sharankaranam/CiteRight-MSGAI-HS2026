@@ -1,0 +1,27 @@
+# --- large files: published in the GitHub Release, downloaded by config.download_large_files() ---
+data/index/
+models/verifier_lora_*/adapter_model.safetensors
+models/qwen2.5-3b-instruct/
+
+# --- corpus: rebuilt by data_prep/ from the unarXive archive (several GB) ---
+data/corpus/*
+!data/corpus/corpus_cs_cl_lg_stats.json
+!data/corpus/corpus_cs_cl_lg_index.csv
+!data/corpus/corpus_cs_cl_lg_clean_report.jsonl
+unarXive_*
+
+# --- LLM-AggreFact is gated: not redistributed (notebook 7 rebuilds it with your token) ---
+data/benchmarks/aggrefact.jsonl
+
+# --- temporary files ---
+results/_check/
+scifact/
+scifact.tar.gz
+qasper_download/
+*.tgz
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# --- internal tools of the team (they read the team Google Drive) ---
+tools/

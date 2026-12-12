@@ -1,0 +1,348 @@
+{
+ "built_from": "/content/drive/MyDrive/citeright",
+ "built_at": "2026-12-11 22:29",
+ "files": [
+  {
+   "path": "data/eval/eval_set.json",
+   "source": "citeright/eval_set.json",
+   "bytes": 130885,
+   "md5": "8d91f844176bd047deb05bf41fa16623"
+  },
+  {
+   "path": "data/eval/eval_papers.json",
+   "source": "citeright/eval_papers.json",
+   "bytes": 1946299,
+   "md5": "d05c8f2e01dcc5fa03a20e13b1a18782"
+  },
+  {
+   "path": "data/eval/qasper_ids.json",
+   "source": "citeright/qasper_ids.json",
+   "bytes": 22190,
+   "md5": "2df61c18b68ae1ec7d2a45a8ddb6f271"
+  },
+  {
+   "path": "data/answers/answers_V1.json",
+   "source": "citeright/results/answers_V1.json",
+   "bytes": 29189,
+   "md5": "aff52ce5ccd56c74f03102ccabd5d7d9"
+  },
+  {
+   "path": "data/answers/answers_V2.json",
+   "source": "citeright/results/answers_V2.json",
+   "bytes": 342418,
+   "md5": "b49e34b0e19454fcb18859286c1e2c36"
+  },
+  {
+   "path": "data/answers/answers_V2k8.json",
+   "source": "citeright/results/answers_V2k8.json",
+   "bytes": 672379,
+   "md5": "7be4161ccb3ed5b767a1af5567522060"
+  },
+  {
+   "path": "data/answers/answers_V2b.json",
+   "source": "citeright/results/answers_V2b.json",
+   "bytes": 2092824,
+   "md5": "830e3b11d0fc8cd6714afe04c7c66564"
+  },
+  {
+   "path": "data/answers/answers_V2_extra.json",
+   "source": "citeright/results/answers_V2_extra.json",
+   "bytes": 1346103,
+   "md5": "91b60845edca8e1d9c48139a71750350"
+  },
+  {
+   "path": "data/index/chunks.jsonl",
+   "source": "citeright/chunks.jsonl",
+   "bytes": 195185124,
+   "md5": "699512a591f4b5681f3144be55a641af"
+  },
+  {
+   "path": "data/index/chunk_embeddings.npy",
+   "source": "citeright/chunk_embeddings.npy",
+   "bytes": 266070656,
+   "md5": "f6e8b43e5c2afa846cda377c1e38fd2c"
+  },
+  {
+   "path": "data/index/chunk_ids.json",
+   "source": "citeright/chunk_ids.json",
+   "bytes": 3554223,
+   "md5": "3d872b462c1e521401099a77346eb3e5"
+  },
+  {
+   "path": "data/verifier/raw/synthetic_raw.jsonl",
+   "source": "citeright/synthetic_raw.jsonl",
+   "bytes": 28178,
+   "md5": "0026fb6a37763110aaf26d96d791fd33"
+  },
+  {
+   "path": "data/verifier/raw/verifier_qa_raw.jsonl",
+   "source": "citeright/verifier_qa_raw.jsonl",
+   "bytes": 118584,
+   "md5": "6cf2fe6c9905f1cfe5fb870f9afe89c2"
+  },
+  {
+   "path": "data/verifier/raw/verifier_perturbed_raw.jsonl",
+   "source": "citeright/verifier_perturbed_raw.jsonl",
+   "bytes": 356925,
+   "md5": "48d44fcfe52c05d16636e451d5442947"
+  },
+  {
+   "path": "data/verifier/raw/verifier_qwen_answers.jsonl",
+   "source": "citeright/verifier_qwen_answers.jsonl",
+   "bytes": 1202880,
+   "md5": "24ff28b5d17bdd6abac10cb343043e3f"
+  },
+  {
+   "path": "data/verifier/raw/verifier_judged_raw.jsonl",
+   "source": "citeright/verifier_judged_raw.jsonl",
+   "bytes": 84531,
+   "md5": "ef1f4999ff2d8445d9ca7cba9a3e7a1a"
+  },
+  {
+   "path": "data/verifier/verifier_train.jsonl",
+   "source": "citeright/verifier_train.jsonl",
+   "bytes": 1042547,
+   "md5": "92033b816558da28b56cc35140a889b1"
+  },
+  {
+   "path": "data/verifier/verifier_val.jsonl",
+   "source": "citeright/verifier_val.jsonl",
+   "bytes": 142737,
+   "md5": "b5993b8652abc711506ed90b3220e5c4"
+  },
+  {
+   "path": "data/verifier/verifier_test.jsonl",
+   "source": "citeright/verifier_test.jsonl",
+   "bytes": 118923,
+   "md5": "f6480e73fcdc78a50d82d47c0d9dec0f"
+  },
+  {
+   "path": "data/human_labels/human_label_items.jsonl",
+   "source": "citeright/human_label_items.jsonl",
+   "bytes": 184015,
+   "md5": "af6461f34e5057f102f016805e4cad0d"
+  },
+  {
+   "path": "data/benchmarks/scifact.jsonl",
+   "source": "citeright/benchmarks/scifact.jsonl",
+   "bytes": 544189,
+   "md5": "c2dbc8b302f73c138998dba7dd568414"
+  },
+  {
+   "path": "data/benchmarks/synthetic.jsonl",
+   "source": "citeright/benchmarks/synthetic.jsonl",
+   "bytes": 115744,
+   "md5": "ae686cb10316a54b102ea007ba828ac7"
+  },
+  {
+   "path": "models/verifier_lora_v1/README.md",
+   "source": "citeright/verifier_lora/README.md",
+   "bytes": 5260,
+   "md5": "8bfcbba19c9379c2cd7d0e10dae9346d"
+  },
+  {
+   "path": "models/verifier_lora_v1/adapter_config.json",
+   "source": "citeright/verifier_lora/adapter_config.json",
+   "bytes": 1233,
+   "md5": "4f4521b5480833a9ad8bd89fbeeb392a"
+  },
+  {
+   "path": "models/verifier_lora_v1/adapter_model.safetensors",
+   "source": "citeright/verifier_lora/adapter_model.safetensors",
+   "bytes": 119801528,
+   "md5": "7f8d7fc53898d8c034a89eb3eef21743"
+  },
+  {
+   "path": "models/verifier_lora_v1/threshold.json",
+   "source": "citeright/verifier_lora/threshold.json",
+   "bytes": 76,
+   "md5": "ddd61f931b82a233c35d6d8ec65bae3f"
+  },
+  {
+   "path": "models/verifier_lora_v2/README.md",
+   "source": "citeright/verifier_lora_v2/README.md",
+   "bytes": 5260,
+   "md5": "8bfcbba19c9379c2cd7d0e10dae9346d"
+  },
+  {
+   "path": "models/verifier_lora_v2/adapter_config.json",
+   "source": "citeright/verifier_lora_v2/adapter_config.json",
+   "bytes": 1233,
+   "md5": "47767ce7db7ec1139e01d265565b0cdb"
+  },
+  {
+   "path": "models/verifier_lora_v2/adapter_model.safetensors",
+   "source": "citeright/verifier_lora_v2/adapter_model.safetensors",
+   "bytes": 119801528,
+   "md5": "bd655caf5c9808ed03d6709a59685b94"
+  },
+  {
+   "path": "models/verifier_lora_v2/threshold.json",
+   "source": "citeright/verifier_lora_v2/threshold.json",
+   "bytes": 200,
+   "md5": "7be908aba428a89d2f6fa12c4702fe8c"
+  },
+  {
+   "path": "results/rag/summary.json",
+   "source": "citeright/results/summary.json",
+   "bytes": 2135,
+   "md5": "3deca6348f6c7d04fca967ca11f44412"
+  },
+  {
+   "path": "results/verifier/verifier_data_stats.json",
+   "source": "citeright/results/verifier_data_stats.json",
+   "bytes": 523,
+   "md5": "d7867840cf9fcc0661a9b8edac603d50"
+  },
+  {
+   "path": "results/verifier/verifier_training_v1.json",
+   "source": "citeright/results/verifier_training.json",
+   "bytes": 1270,
+   "md5": "33fb5d09e1d38ca3a66c1f9bc3cf2621"
+  },
+  {
+   "path": "results/verifier/verifier_training_v2.json",
+   "source": "citeright/results/verifier_training_v2.json",
+   "bytes": 2728,
+   "md5": "89c909da6a5e28dc396ed27dc52f97b5"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/scifact__minicheck_ft5.json",
+   "source": "citeright/results/bench_scores/scifact__minicheck_ft5.json",
+   "bytes": 11196,
+   "md5": "dad2c1a3817424a2c196abc5067c15d5"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/scifact__nli_deberta.json",
+   "source": "citeright/results/bench_scores/scifact__nli_deberta.json",
+   "bytes": 11755,
+   "md5": "8d409ce1c260b495d271d36620a510d2"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/scifact__qwen7b_judge.json",
+   "source": "citeright/results/bench_scores/scifact__qwen7b_judge.json",
+   "bytes": 11074,
+   "md5": "e94e01cbedf27f2821af219bdada5f11"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/scifact__qwen_lora.json",
+   "source": "citeright/results/bench_scores/scifact__qwen_lora.json",
+   "bytes": 11679,
+   "md5": "5aa40832aef01289b68959feb6c0931c"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/scifact__qwen_lora_4bit.json",
+   "source": "citeright/results/bench_scores/scifact__qwen_lora_4bit.json",
+   "bytes": 11655,
+   "md5": "e3a631c87a011f8135fa2e4e4022fbce"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/scifact__qwen_lora_v2.json",
+   "source": "citeright/results/bench_scores/scifact__qwen_lora_v2.json",
+   "bytes": 11364,
+   "md5": "1adddb821b28e261c6eabbbad5a75ddd"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/scifact__qwen_lora_v2_4bit.json",
+   "source": "citeright/results/bench_scores/scifact__qwen_lora_v2_4bit.json",
+   "bytes": 11254,
+   "md5": "afebb2a7e45a3d61f39c46e67c2ac8f3"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/scifact__qwen_zeroshot.json",
+   "source": "citeright/results/bench_scores/scifact__qwen_zeroshot.json",
+   "bytes": 11570,
+   "md5": "1b391610759bc705d41c9084e43d623d"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/synthetic__minicheck_ft5.json",
+   "source": "citeright/results/bench_scores/synthetic__minicheck_ft5.json",
+   "bytes": 3337,
+   "md5": "7ac642652d0044ece0c4dcbb3a97635d"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/synthetic__nli_deberta.json",
+   "source": "citeright/results/bench_scores/synthetic__nli_deberta.json",
+   "bytes": 3474,
+   "md5": "7374af95b566ecf941227c243a2e746e"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/synthetic__qwen7b_judge.json",
+   "source": "citeright/results/bench_scores/synthetic__qwen7b_judge.json",
+   "bytes": 3001,
+   "md5": "ba3771cd2178fa321780ac5e46ceeb75"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/synthetic__qwen_lora.json",
+   "source": "citeright/results/bench_scores/synthetic__qwen_lora.json",
+   "bytes": 3455,
+   "md5": "f7ea0dcb1cd3bc31371658da8468aa32"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/synthetic__qwen_lora_4bit.json",
+   "source": "citeright/results/bench_scores/synthetic__qwen_lora_4bit.json",
+   "bytes": 3473,
+   "md5": "e89d3cddbce543346d3cca1b6b3161f8"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/synthetic__qwen_lora_v2.json",
+   "source": "citeright/results/bench_scores/synthetic__qwen_lora_v2.json",
+   "bytes": 3457,
+   "md5": "5ccb5807ac280e2543197a377bf4c197"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/synthetic__qwen_lora_v2_4bit.json",
+   "source": "citeright/results/bench_scores/synthetic__qwen_lora_v2_4bit.json",
+   "bytes": 3448,
+   "md5": "b98da32addb0af96277430d03bdd09ac"
+  },
+  {
+   "path": "results/benchmarks/bench_scores/synthetic__qwen_zeroshot.json",
+   "source": "citeright/results/bench_scores/synthetic__qwen_zeroshot.json",
+   "bytes": 3329,
+   "md5": "a4b3eb82a687758e9f839a59d5b53478"
+  },
+  {
+   "path": "results/benchmarks/verifier_benchmark.csv",
+   "source": "citeright/results/verifier_benchmark.csv",
+   "bytes": 4657,
+   "md5": "ec63c9ddf7861f20d614ec8ed332b89b"
+  },
+  {
+   "path": "results/benchmarks/verifier_benchmark.json",
+   "source": "citeright/results/verifier_benchmark.json",
+   "bytes": 11100,
+   "md5": "3e60224b476d13be215c6e7f469a1d86"
+  },
+  {
+   "path": "results/benchmarks/verifier_benchmark.png",
+   "source": "citeright/results/verifier_benchmark.png",
+   "bytes": 66745,
+   "md5": "2ef320ae5f6201c4f1850b1953269467"
+  },
+  {
+   "path": "results/end_to_end/end_to_end.json",
+   "source": "citeright/results/end_to_end.json",
+   "bytes": 3614,
+   "md5": "f1f91992c1ceb990a16ab20dbf9e15b2"
+  },
+  {
+   "path": "results/end_to_end/end_to_end_scores.json",
+   "source": "citeright/results/end_to_end_scores.json",
+   "bytes": 7997,
+   "md5": "83d8990ba0cff6f842392b7dce328c43"
+  },
+  {
+   "path": "results/end_to_end/speed.json",
+   "source": "citeright/results/speed.json",
+   "bytes": 775,
+   "md5": "133eb493bae930e8a65945f9bb7da907"
+  },
+  {
+   "path": "data/human_labels/human_labels.csv",
+   "source": "Google Sheet 1DrQ5IlqTh6C7eBWVYj1vW8xY32ZFaYZY8BaLlukuV5U",
+   "bytes": 149902,
+   "md5": "d7596af0b803dc62b4e8b944e563135e"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+  "rows": 129,
+  "labels": {
+    "Supported": 87,
+    "Unsure": 12,
+    "Not supported": 30
+  },
+  "usable": 117,
+  "by_variant": {
+    "V2_extra": {
+      "Supported": 69,
+      "Not supported": 16,
+      "Unsure": 6
+    },
+    "V2b": {
+      "Unsure": 2,
+      "Not supported": 9,
+      "Supported": 5
+    },
+    "V2": {
+      "Unsure": 4,
+      "Supported": 13,
+      "Not supported": 5
+    }
+  },
+  "labellers": {
+    "Kenny": 128
+  },
+  "double_labelled_independent": 0,
+  "cohen_kappa": null
+}

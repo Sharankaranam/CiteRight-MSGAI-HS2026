@@ -1,0 +1,35 @@
+{
+  "source": "C:\\Users\\gayak\\Downloads\\unarXive_230324_open_subset.tar.xz",
+  "target_categories": [
+    "cs.CL",
+    "cs.LG"
+  ],
+  "primary_only": true,
+  "duration_minutes": 8.81,
+  "files_read": 5599,
+  "articles_read": 165000,
+  "articles_kept": 18415,
+  "duplicates_skipped": 0,
+  "invalid_json_lines": 0,
+  "kept_by_primary_category": {
+    "cs.CL": 7398,
+    "cs.LG": 11017
+  },
+  "kept_by_year": {
+    "2008": 1,
+    "2009": 5,
+    "2010": 2,
+    "2011": 5,
+    "2012": 14,
+    "2013": 21,
+    "2014": 27,
+    "2015": 43,
+    "2016": 115,
+    "2017": 186,
+    "2018": 452,
+    "2019": 789,
+    "2020": 1990,
+    "2021": 6880,
+    "2022": 7885
+  }
+}

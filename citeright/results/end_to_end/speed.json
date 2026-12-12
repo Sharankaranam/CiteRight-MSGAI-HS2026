@@ -1,0 +1,33 @@
+{
+  "rows": [
+    {
+      "setup": "LoRA fp16, generate",
+      "ms_per_claim": 287.60836864339893,
+      "peak_gb": 7.176085504
+    },
+    {
+      "setup": "LoRA fp16, one-token",
+      "ms_per_claim": 201.45640702083193,
+      "peak_gb": 7.377701376
+    },
+    {
+      "setup": "LoRA fp16, one-token, batch 8",
+      "ms_per_claim": 265.7106662618703,
+      "peak_gb": 9.74499328
+    },
+    {
+      "setup": "LoRA 4-bit, one-token",
+      "ms_per_claim": 255.18088505185884,
+      "peak_gb": 3.267830272
+    },
+    {
+      "setup": "LoRA 4-bit, one-token + KV prefix reuse",
+      "ms_per_claim": 502.3149539684427,
+      "peak_gb": 3.167174144
+    }
+  ],
+  "n_claims": 29,
+  "gpu": "Tesla T4",
+  "agree_fp16_vs_4bit": 1.0,
+  "max_diff_prefix_reuse": 0.004431307315826416
+}

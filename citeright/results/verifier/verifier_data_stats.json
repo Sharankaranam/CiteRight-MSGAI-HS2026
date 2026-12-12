@@ -1,0 +1,32 @@
+{
+  "train": {
+    "n": 900,
+    "supported": 381,
+    "by_source": {
+      "positive": 347,
+      "hard_negative": 322,
+      "perturbed": 179,
+      "qwen_judged": 52
+    }
+  },
+  "val": {
+    "n": 118,
+    "supported": 49,
+    "by_source": {
+      "positive": 44,
+      "hard_negative": 40,
+      "perturbed": 25,
+      "qwen_judged": 9
+    }
+  },
+  "test": {
+    "n": 106,
+    "supported": 44,
+    "by_source": {
+      "positive": 41,
+      "hard_negative": 41,
+      "perturbed": 19,
+      "qwen_judged": 5
+    }
+  }
+}

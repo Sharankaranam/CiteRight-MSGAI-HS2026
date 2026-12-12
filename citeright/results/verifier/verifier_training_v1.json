@@ -1,0 +1,53 @@
+{
+  "zero_shot_val": {
+    "n": 118,
+    "share_supported": 0.4152542372881356,
+    "balanced_accuracy": 0.9259094942324756,
+    "macro_f1": 0.9221122112211222,
+    "unsupported_precision": 0.9545454545454546,
+    "unsupported_recall": 0.9130434782608695,
+    "auroc": 0.9852114758947057
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.1644294924307912,
+      "val": {
+        "n": 118,
+        "share_supported": 0.4152542372881356,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "unsupported_precision": 1.0,
+        "unsupported_recall": 1.0,
+        "auroc": 1.0
+      },
+      "threshold": 0.7
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.047645566716199836,
+      "val": {
+        "n": 118,
+        "share_supported": 0.4152542372881356,
+        "balanced_accuracy": 0.9927536231884058,
+        "macro_f1": 0.9912998599129986,
+        "unsupported_precision": 1.0,
+        "unsupported_recall": 0.9855072463768116,
+        "auroc": 0.9988169180715765
+      },
+      "threshold": 0.7
+    }
+  ],
+  "minutes": 25.253769624233247,
+  "gpu": "Tesla T4",
+  "peak_gpu_gb": 7.723468288,
+  "settings": {
+    "epochs": 2,
+    "batch": 16,
+    "lr": 0.0002,
+    "r": 16,
+    "alpha": 32,
+    "n_train": 900,
+    "n_val": 118
+  }
+}
