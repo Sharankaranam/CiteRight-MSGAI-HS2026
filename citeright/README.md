@@ -12,6 +12,20 @@ question ──> retrieval (bge-small) ──> Qwen2.5-3B answer with [n] citati
                                                                                 (claim, cited passage) -> P(supported)
 ```
 
+## Demo
+
+An interactive demo (`demo/app.py`, Gradio) runs this system on your own questions or on your own PDF, and shows the verifier
+decision for every cited sentence. It uses the final verifier (LoRA v2, 4-bit, threshold 0.675).
+
+- **On Google Colab**: open [`demo/demo_colab.ipynb`](demo/demo_colab.ipynb) in Colab with a GPU runtime and run the three cells.
+  The last cell prints a public `gradio.live` link.
+- **On your own machine** (CUDA GPU, about 10 GB of GPU memory): `pip install -r requirements.txt`, then
+  `python demo/app.py` from the `citeright/` folder and open http://127.0.0.1:7860.
+
+The first start takes a few minutes (downloads and model loading); after that, answers take a few seconds.
+The project was developed and run on Google Colab with an NVIDIA L4 GPU.
+How to use the demo and how it works inside: [`demo/README.md`](demo/README.md).
+
 ## Main results
 
 All numbers below are in `results/` and are reproduced by the notebooks (see *How to run*).

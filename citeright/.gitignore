@@ -20,6 +20,8 @@ scifact.tar.gz
 qasper_download/
 *.tgz
 __pycache__/
+.gradio/
+flagged/
 .ipynb_checkpoints/
 .DS_Store
 
