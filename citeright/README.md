@@ -251,4 +251,3 @@ Nothing below was created by us. Each resource keeps its own license; this repos
 *Made by the team*: the human labels (Google Sheet "CiteRight - human labels", exported to `data/human_labels/human_labels.csv`),
 all code, and every file in `data/` and `results/` derived from the resources above.
 
-Thanks to Vilas for the exploratory verifier scripts and the first Gradio demo.
