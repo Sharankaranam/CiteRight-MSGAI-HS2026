@@ -35,7 +35,7 @@ All numbers below are in `results/` and are reproduced by the notebooks (see *Ho
 | Qwen2.5-3B zero-shot | 0.825 [0.74, 0.90] | 0.803 | 71 | 9.4 GB |
 | Qwen2.5-3B + LoRA v1 (synthetic data) | 0.814 [0.72, 0.90] | 0.679 | 132 | 9.5 GB |
 | **Qwen2.5-3B + LoRA v2, 4-bit (ours)** | **0.843 [0.75, 0.92]** | **0.878** | 138 | 5.4 GB |
-| Qwen2.5-7B-Instruct judge (4-bit) | 0.844 [0.75, 0.92] | 0.858 | 163 | 7.2 GB |
+| Qwen2.5-7B-Instruct judge (4-bit) | 0.844 [0.75, 0.92] | 0.849 | 163 | 7.2 GB |
 
 With 117 items the intervals overlap: the LLM-based verifiers are not statistically different on our data; NLI is clearly worse.
 The full table (4 datasets, all thresholds) is `results/benchmarks/verifier_benchmark_all.csv`.
@@ -203,7 +203,7 @@ frozen files). Expected differences with our results:
   The sample was drawn at random, without any verifier score. Guidelines: notebook 6, section 4.
 - **Verifier training data**: built from unarXive passages, never from QASPER papers (they are the test papers), split by paper.
   The teacher was Qwen2.5-7B-Instruct (4-bit, local), not Gemini (the API kept failing).
-- **Verifier versions**: v1 was trained on synthetic data only and scored below zero-shot on SciFact dev (0.714 vs 0.803):
+- **Verifier versions**: v1 was trained on synthetic data only and scored below zero-shot on SciFact dev (0.679 vs 0.803):
   it had learned the style of the synthetic data. v2 adds 434 SciFact *train* pairs (no abstract shared with SciFact dev).
   For v2, SciFact dev is therefore in-domain; the human labels stay out-of-domain. The v1 training code was overwritten by v2 in
   the first project; `notebooks/5_train_verifier` reconstructs it, the adapter in the Release is the original one.
