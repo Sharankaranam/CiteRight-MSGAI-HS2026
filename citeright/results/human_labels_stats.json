@@ -24,8 +24,9 @@
     }
   },
   "labellers": {
+    "Sharan": 1,
     "Kenny": 128
   },
-  "double_labelled_independent": 113,
+  "double_labelled_independent": 112,
   "cohen_kappa": 1.0
 }
