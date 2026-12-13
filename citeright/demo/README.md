@@ -16,9 +16,9 @@ cited passage does not support.
 1. Open `demo/demo_colab.ipynb` in Colab (*File > Open notebook > GitHub*, paste the repository URL) and choose a GPU
    runtime (*Runtime > Change runtime type > T4 GPU* or better).
 2. **Before running it, choose where the repository comes from**, in the first line of the first cell:
-   - `USE_DRIVE = True` (the value in the notebook): the demo uses a copy of the project in Google Drive, at
+   - `USE_DRIVE = True`: the demo uses a copy of the project in Google Drive, at
      `MyDrive/citeright_repo`. Make this copy first, as in *How to run* of the main README.
-   - `USE_DRIVE = False`: the first cell downloads the repository from GitHub; nothing has to be prepared.
+   - `USE_DRIVE = False` (the value in the notebook): the first cell downloads the repository from GitHub; nothing has to be prepared.
 3. Run the three cells: (1) get the repository, (2) install the packages, (3) start the demo.
 4. The last cell prints a public link (`https://....gradio.live`): open it. Stop the cell to close the demo.
 
