@@ -19,7 +19,7 @@ flowchart LR
     D --> F
 ```
 
-**Contents:** [What is original](#what-is-original) · [How to run](#how-to-run) ·
+**Contents:** [What is original](#what-we-contribute) · [How to run](#how-to-run) ·
 [Model adaptation and inference optimization](#model-adaptation-and-inference-optimization) · [Evaluation](#evaluation) ·
 [Reproduce each result](#reproduce-each-result) · [Repository](#repository) · [Data and provenance](#data-and-provenance) ·
 [Limitations](#limitations) · [External data and models](#external-data-and-models)
