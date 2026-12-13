@@ -106,35 +106,44 @@ An interactive demo of the system (Gradio) is in `demo/`: see [`demo/README.md`]
 
 ### Adaptation: from a chat model to a citation verifier
 
-Qwen2.5-3B-Instruct is fine-tuned with QLoRA (notebook 5) to answer one question: does this passage support this claim, *Yes* or *No*?
+Qwen2.5-3B-Instruct is fine-tuned with QLoRA (notebook 5) to answer one question: does this passage support this claim,
+*Yes* or *No*?
 
 | | |
 |---|---|
 | Method | LoRA on a 4-bit (NF4) base: r = 16, alpha = 32, dropout 0.05, on all attention and MLP projections |
-| Training data | 900 synthetic pairs distilled from larger teacher models (notebook 4) + 434 SciFact *train* pairs (notebook 5) |
-| Kinds of synthetic pairs | correct claims, hard negatives (the most similar other passage of the same paper), perturbed claims, judged answers of Qwen itself |
+| Training data | 900 synthetic pairs written with teacher models (notebook 4) + 434 SciFact *train* pairs (notebook 5) |
+| Kinds of synthetic pairs | correct claims, hard negatives (the most similar other passage of the same paper), perturbed claims, answers of Qwen itself judged by the teacher |
 | Objective | class-weighted cross-entropy on the *Yes* / *No* tokens only, so training matches the one-token scoring used at inference |
-| Decision threshold | chosen on validation data (0.675), never on the test sets |
-| Cost | 50 minutes on a Tesla T4, 5.8 GB peak GPU memory |
+| Validation | 118 synthetic pairs + 150 SciFact *train* pairs kept apart; used to choose the checkpoint and the decision threshold (0.675), never the test sets |
+| Cost of the final version (v2) | 50 minutes on a Tesla T4, 5.8 GB peak GPU memory |
 
-**Effect of the adaptation** (balanced accuracy): validation set 0.833 -> 0.944 (also used to choose the threshold); SciFact dev 0.803 -> 0.878 (4-bit; 0.896 in fp16);
-human labels 0.825 -> 0.843, a difference within noise. A first version (v1, synthetic data only) scored *below* zero-shot on
-SciFact (0.679). Adding SciFact *train* pairs (v2) fixed this, but SciFact dev is now in-domain for the verifier.
+**Effect of the adaptation** (balanced accuracy, untrained Qwen2.5-3B *zero-shot* vs the final verifier, LoRA v2 on a 4-bit base):
+
+| Test data | Zero-shot | LoRA v2, 4-bit |
+|---|---|---|
+| Human labels (117 cited sentences of our system) | 0.825 | 0.843 |
+| SciFact dev (300 claim-abstract pairs) | 0.803 | 0.878 |
+
+On the human labels the difference is within noise. A first version (v1), trained on synthetic data only, scored *below*
+zero-shot on SciFact dev (0.679): it had learned the style of the synthetic data. Adding SciFact *train* pairs (v2) fixed
+this, but SciFact dev is therefore in-domain for v2; the human labels are the out-of-domain test.
 
 ### Inference: what makes the verifier cheap, and what does not
 
-Measured on 93 cited sentences, NVIDIA L4 (notebook 8, `results/end_to_end/speed_corrected.json`):
+LoRA v2 on the 93 cited sentences of the V2 and V2b answers to the 100 evaluation questions, NVIDIA L4, one sentence at a
+time unless stated (notebook 8, `results/end_to_end/speed_corrected.json`):
 
 | Setup | ms / sentence | Peak GPU memory | Result |
 |---|---|---|---|
-| fp16, generate the label (reference) | 207 | 7.2 GB | |
-| **fp16, one-token scoring** | **108** | 7.4 GB | **1.9x faster**: P(supported) is read from a single forward pass |
-| fp16, one-token, batch of 8 | 124 | 9.7 GB | no gain |
-| **4-bit, one-token scoring (final verifier)** | 167 | **3.3 GB** | **56% less memory** than fp16 one-token, same decision on 97.8% of the sentences |
-| 4-bit, one-token + KV-cache prefix reuse | 303 | 3.2 GB | slower: the 93 sentences cite 80 different passages, so there is little to reuse |
+| fp16, the label is generated (reference) | 207 | 7.2 GB | |
+| fp16, one-token scoring | 108 | 7.4 GB | faster: the decision is read from a single forward pass |
+| fp16, one-token scoring, batches of 8 | 124 | 9.7 GB | no gain |
+| **4-bit, one-token scoring (final verifier)** | 167 | **3.3 GB** | less than half the memory; same decision as fp16 for 97.8% of the sentences |
+| 4-bit, one-token scoring + KV-cache prefix reuse | 303 | 3.2 GB | slower: the 93 sentences cite 80 different passages, so there is little to reuse |
 
-One-token scoring is the speed gain. 4-bit quantization is a memory gain: it is slower than fp16, but the verifier then fits next to the
-generator on a small GPU. KV-cache reuse would need many sentences that cite the same passage.
+One-token scoring is the speed gain. The 4-bit base is a memory gain: it is slower than fp16, but the verifier then fits next
+to the generator on a small GPU. KV-cache reuse would need many sentences that cite the same passage.
 
 ## Evaluation
 
