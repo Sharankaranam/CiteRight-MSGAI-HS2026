@@ -65,8 +65,6 @@ The same system on your own document.
    page and prepares them once ("Ready: title · pages · passages").
 2. Ask a question. The 4 passages come from your file, each shown with its page number.
 
-Not evaluated: text read from a PDF can be damaged (formulas, two columns, tables), and a scanned PDF without a text layer
-cannot be read. The system was built for scientific papers in English.
 
 ### 3. Check an answer
 
@@ -121,4 +119,4 @@ question
 - The verifier judges meaning, not copying: a faithful paraphrase is supported, a changed number is not.
 - It judges the cited passage only: a sentence that is true elsewhere in the paper but cites the wrong passage is removed.
 - If the support is split between two passages that are not both cited, the sentence can be removed.
-- The verifier makes mistakes: see the evaluation in the main README.
+
