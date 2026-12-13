@@ -300,17 +300,17 @@ flowchart LR
     class U,Q,SF,T,K,AG ext
 ```
 
-| Notebook | What it does | Main outputs | GPU |
-|---|---|---|---|
-| `data_prep/00a-00c` | extract the cs.CL / cs.LG papers of unarXive, number their paragraphs, put formulas / citations back into the text | `data/corpus/` | no |
-| `1_build_index` | 3,000 random papers -> 173,223 passages (2,954 papers have passages) -> bge-small embeddings | `data/index/` | only in full mode |
-| `2_baselines` | quick test: V1 vs V2 on 3 questions; saves nothing | – | yes |
-| `3_rag_eval` | QASPER evaluation set, answers V1 / V2 / V2k8 / V2b, metrics | `data/eval/`, `data/answers/`, `results/rag/` | recommended (NLI judge); yes in full mode |
-| `4_verifier_data` | verifier training data (teachers: Gemini, then Qwen2.5-7B) | `data/verifier/`, `results/verifier/` | only in full mode |
-| `5_train_verifier` | LoRA v1 and v2, threshold chosen on validation | `models/`, `results/verifier/` | yes |
-| `6_human_labels` | cited sentences to label, label statistics | `data/human_labels/`, `results/human_labels_stats.json` | only in full mode |
-| `7_benchmarks` | 8 verifiers on human labels, SciFact dev and the synthetic test (+ LLM-AggreFact, optional) | `data/benchmarks/`, `results/benchmarks/` | yes |
-| `8_end_to_end` | RAG + verifier filter, speed measurements | `results/end_to_end/` | yes |
+| Notebook | What it does | Main outputs |
+|---|---|---|
+| `data_prep/00a-00c` | extract the cs.CL / cs.LG papers of unarXive, number their paragraphs, put formulas / citations back into the text | `data/corpus/` |
+| `1_build_index` | 3,000 random papers -> 173,223 passages (2,954 papers have passages) -> bge-small embeddings | `data/index/` |
+| `2_baselines` | quick test: V1 vs V2 on 3 questions; saves nothing | – |
+| `3_rag_eval` | QASPER evaluation set, answers V1 / V2 / V2k8 / V2b, metrics | `data/eval/`, `data/answers/`, `results/rag/` |
+| `4_verifier_data` | verifier training data (teachers: Gemini, then Qwen2.5-7B) | `data/verifier/`, `results/verifier/` |
+| `5_train_verifier` | LoRA v1 and v2, threshold chosen on validation | `models/`, `results/verifier/` |
+| `6_human_labels` | cited sentences to label, label statistics | `data/human_labels/`, `results/human_labels_stats.json` |
+| `7_benchmarks` | 8 verifiers on human labels, SciFact dev and the synthetic test (+ LLM-AggreFact, optional) | `data/benchmarks/`, `results/benchmarks/` |
+| `8_end_to_end` | RAG + verifier filter, speed measurements | `results/end_to_end/` |
 
 ## Data and provenance
 
