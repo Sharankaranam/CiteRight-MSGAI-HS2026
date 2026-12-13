@@ -299,10 +299,12 @@ flowchart LR
   checks of notebooks 1 and 3 to 8 print `OK`; notebook 2 is a quick test and saves nothing.
 - **Evaluation set**: sampled by `archive/4_eval_generate.ipynb` (seed 0, all 281 QASPER dev papers). Running its sampling code
   again gives exactly the 100 questions of `data/eval/eval_set.json`.
-- **Human labels**: 129 cited sentences were labelled by one labeller (V2: 22, V2b: 16, V2_extra: 91 — V2_extra are 400 extra
+- **Human labels**: 129 cited sentences were labelled by a first labeller, Kenny (V2: 22, V2b: 16, V2_extra: 91 — V2_extra are 400 extra
   questions of the QASPER test split answered by the same V2 system): 87 *Supported*, 30 *Not supported*, 12 *Unsure*. The 12
-  *Unsure* sentences are left out, so the benchmarks use **117 labels**. The planned second label was not done independently
-  (the `label_2` column repeats `label`), so no inter-annotator agreement is reported. No verifier score was used to choose the
+  *Unsure* sentences are left out, so the benchmarks use **117 labels** (the first labels). A second team member, Sharan, labelled
+  the same 129 sentences independently (`label_2`). The two labels are identical on 125 of 129 sentences (Cohen's kappa 0.94); the
+  4 differences are sentences that the second labeller marked *Unsure*. On the 113 sentences that neither marked *Unsure*, they
+  always agree (kappa 1.00, `results/human_labels_stats.json`). No verifier score was used to choose the
   sentences. Guidelines: notebook 6, section 4.
 - **Verifier training data**: built from unarXive passages, never from QASPER papers (they are the test papers), split by paper
   (80 / 10 / 10). Two teachers were used. The question/answer pairs come from Gemini for the first runs
@@ -319,7 +321,7 @@ flowchart LR
 
 ## Limitations
 
-- 100 evaluation questions and 117 human labels from one labeller: differences of a few points are within noise (see the intervals).
+- 100 evaluation questions and 117 human labels: differences of a few points are within noise (see the intervals).
 - Qwen2.5-7B was one of the teachers of the synthetic data and is also a benchmarked judge: its synthetic-test score is optimistic.
 - The NLI citation metrics use the same model as the NLI baseline filter.
 - Answer F1 is low for every system: QASPER answers are short and free-form, and the prompt asks for one or two sentences.

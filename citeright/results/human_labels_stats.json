@@ -26,6 +26,6 @@
   "labellers": {
     "Kenny": 128
   },
-  "double_labelled_independent": 0,
-  "cohen_kappa": null
+  "double_labelled_independent": 113,
+  "cohen_kappa": 1.0
 }
