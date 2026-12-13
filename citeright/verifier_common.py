@@ -7,8 +7,7 @@ Paths and run settings are in config.py.
 Change compared with the first version of the project (see README, "Corrections"):
 split_sentences() now attaches a citation written AFTER the full stop ("... articles. [2]")
 to the sentence before it. The old behaviour made "[2]" a sentence of its own, so the real
-sentence looked uncited. split_sentences(answer, legacy=True) keeps the old behaviour, only
-to reproduce the first results.
+sentence looked uncited. split_sentences(answer, legacy=True) keeps the old behaviour.
 """
 
 import json
@@ -123,8 +122,7 @@ def split_sentences(answer, legacy=False):
 
     A piece made only of citations ("[2]") is attached to the sentence before it, because Qwen
     often writes the citation after the full stop: "... 29,794 articles. [2]".
-    legacy=True gives the first version of the project (the citation stays a separate piece);
-    it is only used to reproduce the first results.
+    legacy=True gives the first version of the project (the citation stays a separate piece).
     """
     parts = [s for s in _SENTENCE_END.split(answer.strip()) if s.strip() != ""]
     if legacy:

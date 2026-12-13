@@ -101,7 +101,7 @@ RES_E2E = RESULTS / "end_to_end"
 QWEN_ID = "Qwen/Qwen2.5-3B-Instruct"
 QWEN7B_ID = "Qwen/Qwen2.5-7B-Instruct"          # teacher (notebook 4) and judge (notebook 7)
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
-NLI_JUDGE = "cross-encoder/nli-deberta-v3-base"   # metric judge (notebook 3) and baseline (notebook 7)
+NLI_JUDGE = "cross-encoder/nli-deberta-v3-base"   
 NLI_FILTER = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"   # data filter (notebook 4), a different model
 MINICHECK = "lytang/MiniCheck-Flan-T5-Large"
 

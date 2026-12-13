@@ -13,12 +13,14 @@ cited passage does not support.
 
 **Google Colab**
 
-1. Open `demo/demo_colab.ipynb` in Colab (*File > Open notebook > GitHub*, paste the repository URL) with a GPU runtime.
-2. Run the three cells: (1) get the repository, (2) install the packages, (3) start the demo.
-3. The last cell prints a public link (`https://....gradio.live`): open it. Stop the cell to close the demo.
-
-The first cell downloads the repository from GitHub. Set `USE_DRIVE = True` in it to use your own copy in
-`MyDrive/citeright_repo` instead.
+1. Open `demo/demo_colab.ipynb` in Colab (*File > Open notebook > GitHub*, paste the repository URL) and choose a GPU
+   runtime (*Runtime > Change runtime type > T4 GPU* or better).
+2. **Before running it, choose where the repository comes from**, in the first line of the first cell:
+   - `USE_DRIVE = True` (the value in the notebook): the demo uses a copy of the project in Google Drive, at
+     `MyDrive/citeright_repo`. Make this copy first, as in *How to run* of the main README.
+   - `USE_DRIVE = False`: the first cell downloads the repository from GitHub; nothing has to be prepared.
+3. Run the three cells: (1) get the repository, (2) install the packages, (3) start the demo.
+4. The last cell prints a public link (`https://....gradio.live`): open it. Stop the cell to close the demo.
 
 **Your own machine** (CUDA GPU with about 10 GB of memory, Linux or WSL for 4-bit loading):
 
@@ -36,8 +38,8 @@ python demo/app.py            # then open http://127.0.0.1:7860
 | `--generator-4bit` | load the answer generator in 4-bit (less GPU memory; its answers can differ from the evaluated ones, which were generated in fp16) |
 
 **Waiting times**: the first start takes a few minutes (Python packages; the retrieval index and the adapter weights are
-downloaded from the GitHub Release; Qwen2.5-3B from Hugging Face). The page opens before the models are loaded: the first
-question takes 2-4 minutes, because both Qwen models are loaded then. The next questions take a few seconds.
+downloaded from the GitHub Release; Qwen2.5-3B from Hugging Face). The page opens before the models are loaded, so the first
+question takes longer: both Qwen models are loaded then. The next questions take a few seconds.
 
 ## The four tabs
 
@@ -59,8 +61,8 @@ sentence, (4) the retrieved passages, with a link to the paper on arXiv and whet
 
 The same system on your own document.
 
-1. Upload a PDF, TXT or MD file (at most 50 pages). The demo reads it, cuts it into passages and prepares them once
-   ("Ready: title · pages · passages").
+1. Upload a PDF, TXT or MD file (at most 50 pages). The demo reads it, cuts it into passages of about 180 words inside each
+   page and prepares them once ("Ready: title · pages · passages").
 2. Ask a question. The 4 passages come from your file, each shown with its page number.
 
 Not evaluated: text read from a PDF can be damaged (formulas, two columns, tables), and a scanned PDF without a text layer
@@ -89,7 +91,7 @@ question
   -> retrieval: bge-small-en-v1.5 embeddings, cosine similarity, 4 best passages (passages of at most 180 words)
   -> generation: Qwen2.5-3B-Instruct (fp16), prompt of notebook 3, greedy decoding, at most 200 new tokens
   -> sentence splitting: verifier_common.split_sentences (a citation written after the full stop stays with its sentence)
-  -> verifier: Qwen2.5-3B-Instruct 4-bit + LoRA v2 adapter, one forward pass per sentence,
+  -> verifier: Qwen2.5-3B-Instruct 4-bit + LoRA v2 adapter, one forward pass and no generation,
                P(supported) = softmax over the "Yes" / "No" logits
   -> filter (notebook 8): a sentence without citation is removed; a cited sentence is kept if P(supported) >= 0.675
                           (threshold chosen on validation data, models/verifier_lora_v2/threshold.json);
@@ -100,7 +102,8 @@ question
   they are joined and checked together.
 - If Qwen itself answers "Not enough evidence", the answer is kept as it is (decision "abstention").
 - The demo imports `config.py` and `verifier_common.py` from the repository, so the prompt, the splitting and the threshold
-  are the same as in the notebooks. It never writes into `data/` or `results/`.
+  are the same as in the notebooks. It does not change any file of `data/` or `results/`; it only downloads the missing large
+  files (index and adapter weights) from the GitHub Release.
 - GPU memory: the generator (fp16, about 6-7 GB) and the verifier (4-bit, about 3-4 GB) are two separate copies of
   Qwen2.5-3B. Retrieval uses the GPU too when there is one.
 
