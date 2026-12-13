@@ -24,23 +24,34 @@ flowchart LR
 [Reproduce each result](#reproduce-each-result) · [Repository](#repository) · [Data and provenance](#data-and-provenance) ·
 [Limitations](#limitations) · [External data and models](#external-data-and-models)
 
-## What is original
+## What we contribute
 
-A RAG system that cites its sources looks trustworthy even when the cited passage does not say what the answer claims. In our
-baseline, only 13 of the 18 human-checked citations were really supported (0.72). CiteRight adds a check between the model and the reader:
+A RAG system that cites its sources looks trustworthy even when the cited passage does not say what the answer claims, and
+small models often make this mistake. Checking citations with a separate model is not new (see below). Our work applies this
+idea to a small RAG system on scientific papers, builds the verifier for this task, and measures what it changes for the
+final answers.
 
-- **A verifier for single citations in scientific text.** It judges one sentence against the passage *that sentence cites*, not
-  the answer as a whole, so a true statement with the wrong citation can be caught too.
-- **The verifier controls the answer.** Unsupported sentences are removed, and if none is left the system abstains. Abstention
-  comes from checked evidence, not only from the generator's own judgement.
-- **Small and open.** The generator and the verifier both use Qwen2.5-3B-Instruct. On our human labels the 4-bit verifier is on par with
-  a Qwen2.5-7B judge (0.843 vs 0.844 balanced accuracy).
-- **Usable on your own documents.** The [demo](demo/README.md) answers questions on an uploaded PDF, or checks the citations of
-  any text, and shows the decision for every sentence.
+- **A system that checks its own citations.** Qwen2.5-3B-Instruct answers questions about a paper from passages retrieved
+  with bge-small-en-v1.5 and cites them. The same model, fine-tuned with LoRA, then judges each cited sentence against the
+  passage it cites. Unsupported sentences are removed, and if none is left the system answers *"Not enough evidence."*
+  The verifier reads a single *Yes* / *No* token on a 4-bit base, so both models run together on one small GPU.
+- **Training data designed for citation errors.** Teacher models (Gemini, then Qwen2.5-7B-Instruct) turned passages of
+  computer-science papers into supported and unsupported claims. The unsupported ones reproduce the typical error of a RAG
+  system: a passage of the same paper that is close to the topic but does not state the claim, or a claim with one detail
+  changed. Answers of our own generator, judged by the teacher, and expert-written SciFact claims complete the data.
+- **An evaluation on our own system.** Besides public benchmarks, the verifiers are tested on cited sentences of our own
+  answers, labelled by hand by two team members, and the filter is evaluated on the complete system: abstention, quality
+  of the kept citations, and cost.
+- **What we learned.** A verifier trained only on synthetic data looked perfect on its own test set but failed on real
+  scientific claims; a small amount of human-written data was needed. Details of the pipeline, such as where the model
+  writes its citation, changed the measured citation quality more than the choice of model.
+- **A usable application.** The [demo](demo/README.md) runs the same pipeline on an uploaded PDF, or checks the citations of
+  any text, and shows the verifier's decision for every sentence.
 
 The closest prior work is [MiniCheck](https://arxiv.org/abs/2404.10774), a small general-purpose fact-checker trained on
-synthetic data; we use it as a baseline. Our focus is the citations of a RAG system on scientific papers, and the effect of the
-verifier on the final answers.
+synthetic data, which we use as a baseline. CiteRight instead targets the citations of a RAG system on scientific papers:
+the verifier is built from the generator's own base model, tested on the generator's own sentences, and evaluated by its
+effect on the final answers.
 
 ## How to run
 
