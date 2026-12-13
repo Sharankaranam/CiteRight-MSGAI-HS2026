@@ -19,6 +19,29 @@ flowchart LR
     D --> F
 ```
 
+**Contents:** [What is original](#what-is-original) · [How to run](#how-to-run) ·
+[Model adaptation and inference optimization](#model-adaptation-and-inference-optimization) · [Evaluation](#evaluation) ·
+[Reproduce each result](#reproduce-each-result) · [Repository](#repository) · [Data and provenance](#data-and-provenance) ·
+[Limitations](#limitations) · [External data and models](#external-data-and-models)
+
+## What is original
+
+A RAG system that cites its sources looks trustworthy even when the cited passage does not say what the answer claims. In our
+baseline, only 13 of the 18 human-checked citations were really supported (0.72). CiteRight adds a check between the model and the reader:
+
+- **A verifier for single citations in scientific text.** It judges one sentence against the passage *that sentence cites*, not
+  the answer as a whole, so a true statement with the wrong citation can be caught too.
+- **The verifier controls the answer.** Unsupported sentences are removed, and if none is left the system abstains. Abstention
+  comes from checked evidence, not only from the generator's own judgement.
+- **Small and open.** The generator and the verifier both use Qwen2.5-3B-Instruct. On our human labels the 4-bit verifier is on par with
+  a Qwen2.5-7B judge (0.843 vs 0.844 balanced accuracy).
+- **Usable on your own documents.** The [demo](demo/README.md) answers questions on an uploaded PDF, or checks the citations of
+  any text, and shows the decision for every sentence.
+
+The closest prior work is [MiniCheck](https://arxiv.org/abs/2404.10774), a small general-purpose fact-checker trained on
+synthetic data; we use it as a baseline. Our focus is the citations of a RAG system on scientific papers, and the effect of the
+verifier on the final answers.
+
 ## How to run
 
 The repository contains every intermediate file of the project (answers, training data, labels, scores), so the notebooks can
@@ -68,9 +91,51 @@ bit-exact across GPUs and library versions.
 
 An interactive demo of the system (Gradio) is in `demo/`: see [`demo/README.md`](demo/README.md).
 
-## Main results
+## Model adaptation and inference optimization
 
-All numbers are in `results/`.
+### Adaptation: from a chat model to a citation verifier
+
+Qwen2.5-3B-Instruct is fine-tuned with QLoRA (notebook 5) to answer one question: does this passage support this claim, *Yes* or *No*?
+
+| | |
+|---|---|
+| Method | LoRA on a 4-bit (NF4) base: r = 16, alpha = 32, dropout 0.05, on all attention and MLP projections |
+| Training data | 900 synthetic pairs distilled from larger teacher models (notebook 4) + 434 SciFact *train* pairs (notebook 5) |
+| Kinds of synthetic pairs | correct claims, hard negatives (the most similar other passage of the same paper), perturbed claims, judged answers of Qwen itself |
+| Objective | class-weighted cross-entropy on the *Yes* / *No* tokens only, so training matches the one-token scoring used at inference |
+| Decision threshold | chosen on validation data (0.675), never on the test sets |
+| Cost | 50 minutes on a Tesla T4, 5.8 GB peak GPU memory |
+
+**Effect of the adaptation** (balanced accuracy): validation set 0.833 -> 0.944 (also used to choose the threshold); SciFact dev 0.803 -> 0.878 (4-bit; 0.896 in fp16);
+human labels 0.825 -> 0.843, a difference within noise. A first version (v1, synthetic data only) scored *below* zero-shot on
+SciFact (0.679). Adding SciFact *train* pairs (v2) fixed this, but SciFact dev is now in-domain for the verifier.
+
+### Inference: what makes the verifier cheap, and what does not
+
+Measured on 93 cited sentences, NVIDIA L4 (notebook 8, `results/end_to_end/speed_corrected.json`):
+
+| Setup | ms / sentence | Peak GPU memory | Result |
+|---|---|---|---|
+| fp16, generate the label (reference) | 207 | 7.2 GB | |
+| **fp16, one-token scoring** | **108** | 7.4 GB | **1.9x faster**: P(supported) is read from a single forward pass |
+| fp16, one-token, batch of 8 | 124 | 9.7 GB | no gain |
+| **4-bit, one-token scoring (final verifier)** | 167 | **3.3 GB** | **56% less memory** than fp16 one-token, same decision on 97.8% of the sentences |
+| 4-bit, one-token + KV-cache prefix reuse | 303 | 3.2 GB | slower: the 93 sentences cite 80 different passages, so there is little to reuse |
+
+One-token scoring is the speed gain. 4-bit quantization is a memory gain: it is slower than fp16, but the verifier then fits next to the
+generator on a small GPU. KV-cache reuse would need many sentences that cite the same passage.
+
+## Evaluation
+
+| Dataset | Size | What it tests | Labels |
+|---|---|---|---|
+| QASPER dev | 100 questions (30 unanswerable) | quality and abstention of the complete system | QASPER annotators |
+| Human-labelled citations | 117 cited sentences | the verifier on the sentences of our own system | our team |
+| SciFact dev | 300 claim-abstract pairs | the verifier on expert-written scientific claims | experts |
+| Synthetic test | 106 pairs, papers never seen in training | the verifier on the kind of data it was trained on | teacher models |
+
+We compare **8 verifier setups**, **4 RAG variants** and **6 filter settings** on the complete system. Verifiers are compared on balanced accuracy, macro F1,
+AUROC, precision and recall on unsupported claims, speed and GPU memory. All numbers are in `results/`.
 
 **RAG answers on 100 QASPER questions** (70 answerable, 30 unanswerable) — notebook 3, `results/rag/summary_corrected.json`.
 Answer F1 is computed on the 70 answerable questions (an abstention scores 0). *Abstains wrongly*: share of answerable
@@ -86,23 +151,24 @@ sentence, according to the NLI judge.
 
 V2 is the system used for the human labels, the end-to-end system and the demo.
 
-**Citation verifiers on the 117 human-labelled cited sentences** (129 labelled, the 12 *Unsure* left out) — notebook 7,
-`results/benchmarks/qasper_human_details.json`.
+**Citation verifiers on three datasets** — notebook 7, `results/benchmarks/verifier_benchmark_all.csv`
+(intervals: `qasper_human_details.json`). Of the 129 human-labelled sentences, the 12 *Unsure* are left out.
 Balanced accuracy at a threshold fixed beforehand (0.5, or the validation threshold for the LoRA verifiers), with a 95%
 bootstrap interval on the human labels.
 
-| Verifier | Human labels | SciFact dev (300 pairs) |
-|---|---|---|
-| NLI DeBERTa | 0.664 [0.57, 0.75] | 0.542 |
-| MiniCheck (Flan-T5-Large) | 0.821 [0.74, 0.91] | 0.806 |
-| Qwen2.5-3B zero-shot | 0.825 [0.74, 0.90] | 0.803 |
-| Qwen2.5-3B + LoRA v1 (synthetic data) | 0.814 [0.72, 0.90] | 0.679 |
-| **Qwen2.5-3B + LoRA v2, 4-bit (final verifier)** | **0.843 [0.75, 0.92]** | **0.878** |
-| Qwen2.5-7B-Instruct judge (4-bit) | 0.844 [0.75, 0.92] | 0.849 |
+| Verifier | Human labels (117) | SciFact dev (300) | Synthetic test (106) |
+|---|---|---|---|
+| NLI DeBERTa | 0.664 [0.57, 0.75] | 0.542 | 0.878 |
+| MiniCheck (Flan-T5-Large) | 0.821 [0.74, 0.91] | 0.806 | 0.956 |
+| Qwen2.5-3B zero-shot | 0.825 [0.74, 0.90] | 0.803 | 0.938 |
+| Qwen2.5-3B + LoRA v1 (synthetic data) | 0.814 [0.72, 0.90] | 0.679 | 0.969 |
+| Qwen2.5-3B + LoRA v2, fp16 | 0.837 [0.75, 0.91] | 0.896 | 0.989 |
+| **Qwen2.5-3B + LoRA v2, 4-bit (final verifier)** | **0.843 [0.75, 0.92]** | 0.878 | **0.992** |
+| Qwen2.5-7B-Instruct judge (4-bit) | 0.844 [0.75, 0.92] | 0.849 | 0.973 |
 
 With 117 items the intervals overlap: the LLM-based verifiers are not statistically different on these data; NLI is clearly
 worse. LoRA v2 was trained partly on SciFact train, so its SciFact dev score is in-domain (see *Data and provenance*).
-All datasets and thresholds, with speed and GPU memory: `results/benchmarks/verifier_benchmark_all.csv`.
+The eighth setup (LoRA v1, 4-bit), the other metrics, speed and GPU memory are in the CSV file.
 
 **End-to-end system, V2 answers** — notebook 8, `results/end_to_end/end_to_end_corrected.csv`
 
@@ -119,9 +185,18 @@ The verifier makes the system abstain more on unanswerable questions and keeps m
 wrong abstentions and a lower answer F1. The NLI metric favours the NLI filter (same model as the judge); the human numbers
 rest on few sentences (n = kept sentences with a human label).
 
-**Speed of the LoRA v2 verifier** (NVIDIA L4, one sentence at a time) — notebook 8, `results/end_to_end/speed_corrected.json`:
-with one-token scoring, 108 ms per sentence and 7.4 GB of GPU memory on the fp16 base, 167 ms and 3.3 GB on the 4-bit base
-(the setting of the final verifier); generating the label instead of reading one token takes 207 ms (fp16 base).
+## Reproduce each result
+
+With the default settings (`MODE = "frozen"`), from the files of this repository:
+
+| Result | Notebook | Output file |
+|---|---|---|
+| RAG answers (V1, V2, V2k8, V2b) | `3_rag_eval` | `results/rag/summary_corrected.json` |
+| LoRA training curves and thresholds | `5_train_verifier` | `results/verifier/verifier_training_v1.json`, `verifier_training_v2.json` |
+| Human label statistics | `6_human_labels` | `results/human_labels_stats.json` |
+| Verifier benchmark | `7_benchmarks` | `results/benchmarks/verifier_benchmark_all.csv`, `.png` |
+| End-to-end filters | `8_end_to_end` | `results/end_to_end/end_to_end_corrected.csv` |
+| Speed and memory | `8_end_to_end` | `results/end_to_end/speed_corrected.json` |
 
 ## Repository
 
@@ -135,6 +210,7 @@ citeright/
 ├── data_prep/              00a-00c: unarXive archive -> cleaned cs.CL / cs.LG corpus (CPU, run once)
 ├── notebooks/              1-8: the project, in order, with their outputs
 ├── demo/                   app.py (Gradio), demo_colab.ipynb, README.md
+├── archive/                two early notebooks, kept for provenance (not needed to run the project)
 ├── data/
 │   ├── corpus/             description of the corpus only (the corpus itself is rebuilt by data_prep/)
 │   ├── index/              passages and embeddings (GitHub Release)
@@ -221,6 +297,8 @@ flowchart LR
 - **Frozen files**: `MANIFEST.json` gives the size and MD5 of the main frozen files (evaluation set, answers, verifier data,
   human labels, index, adapters, first results), to check that they are unchanged. In the saved outputs, the frozen-mode
   checks of notebooks 1 and 3 to 8 print `OK`; notebook 2 is a quick test and saves nothing.
+- **Evaluation set**: sampled by `archive/4_eval_generate.ipynb` (seed 0, all 281 QASPER dev papers). Running its sampling code
+  again gives exactly the 100 questions of `data/eval/eval_set.json`.
 - **Human labels**: 129 cited sentences were labelled by one labeller (V2: 22, V2b: 16, V2_extra: 91 — V2_extra are 400 extra
   questions of the QASPER test split answered by the same V2 system): 87 *Supported*, 30 *Not supported*, 12 *Unsure*. The 12
   *Unsure* sentences are left out, so the benchmarks use **117 labels**. The planned second label was not done independently
@@ -235,7 +313,7 @@ flowchart LR
   stay out-of-domain.
 - **Corrections**: the first version of `split_sentences()` cut an answer at every full stop, so a citation written after it
   (`... articles. [2]`) became a separate piece and its sentence looked uncited. The corrected splitting gives the `*_corrected`
-  results (used in *Main results*); the first results are kept (`results/rag/summary.json`, `results/end_to_end/end_to_end.json`, `speed.json`). The
+  results (used in *Evaluation*); the first results are kept (`results/rag/summary.json`, `results/end_to_end/end_to_end.json`, `speed.json`). The
   human-labelled sentences (notebook 6) and the verifier training data (notebook 4, `LEGACY_SPLIT = True`) were built with the
   first splitting and are kept as they are.
 
