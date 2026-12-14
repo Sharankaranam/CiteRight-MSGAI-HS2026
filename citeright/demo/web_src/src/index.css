@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The palette and the type of the project's slides. The neutral, success and error scales of the
+   component libraries are mapped onto it, so their components need no colour changes. */
+@theme {
+  --font-sans: "Chakra Petch", sans-serif;
+  --font-display: "Tektur", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --color-cream: #fbf3df;
+  --color-paper: #fffdf7;
+  --color-navy: #0f1b3d;
+  --color-yellow: #f2c230;
+  --color-pink: #f0bfa6;
+  --color-rust: #8e2a14;
+
+  --color-white: #fffdf7;
+  --color-zinc-50: #fdf8ea;
+  --color-zinc-100: #f6ecd2;
+  --color-zinc-200: #e3d8bc;
+  --color-zinc-300: #b9b098;
+  --color-zinc-400: #646a86;
+  --color-zinc-500: #535a79;
+  --color-zinc-600: #434b6c;
+  --color-zinc-700: #2f3860;
+  --color-zinc-800: #1c274c;
+  --color-zinc-900: #0f1b3d;
+  --color-zinc-950: #0f1b3d;
+  --color-emerald-400: #0f1b3d;
+  --color-emerald-500: #0f1b3d;
+  --color-emerald-600: #0f1b3d;
+  --color-red-400: #8e2a14;
+  --color-red-500: #8e2a14;
+  --color-red-600: #8e2a14;
+
+  --color-popover: #fffdf7;
+  --color-popover-foreground: #0f1b3d;
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html { scrollbar-color: #0f1b3d #f6ecd2; }
+  /* Read from the back of a lecture room. */
+  @media (min-width: 1700px) { html { font-size: 1.1875rem; } }
+  body {
+    min-height: 100dvh;
+    color: var(--color-navy);
+    background: var(--color-cream)
+      linear-gradient(rgb(15 27 61 / 0.045) 1px, transparent 1px) 0 0 / 24px 24px;
+    background-image:
+      linear-gradient(rgb(15 27 61 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(15 27 61 / 0.045) 1px, transparent 1px);
+    font-size: 1rem;
+    line-height: 1.5;
+    caret-color: var(--color-rust);
+  }
+  ::selection { background: var(--color-yellow); color: var(--color-navy); }
+  button:not(:disabled), [role="option"], label { cursor: pointer; }
+  a { text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--color-navy); outline-offset: 2px; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; }
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    border: 1.5px solid var(--color-navy);
+    background: var(--color-paper);
+    padding: 0.625rem 0.75rem;
+    transition: box-shadow 150ms var(--ease-out);
+  }
+  .field::placeholder { color: var(--color-zinc-500); opacity: 1; }
+  .field:focus { outline: none; box-shadow: 0 0 0 1.5px var(--color-navy), 0 0 0 4.5px var(--color-yellow); }
+  .label { display: block; font-weight: 600; margin-bottom: 0.375rem; }
+
+  /* The sentences the verifier removes: the line is drawn by anime.js. */
+  .struck {
+    --strike: 100%;
+    color: var(--color-rust);
+    background: linear-gradient(var(--color-rust), var(--color-rust)) no-repeat 0 55% / var(--strike) 2px;
+    -webkit-box-decoration-break: slice;
+    box-decoration-break: slice;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; }
+}

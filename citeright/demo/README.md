@@ -7,7 +7,22 @@ cited passage does not support.
 | File | Content |
 |---|---|
 | `app.py` | the demo (Gradio app) |
-| `demo_colab.ipynb` | starts the demo on Google Colab |
+| `demo_colab.ipynb` | starts `app.py` on Google Colab |
+| `CiteRight_Demo.ipynb` | starts the demo with the new web page on Google Colab, in one click |
+| `web_app.py` | the same demo with its own web page; it calls the functions of `app.py` |
+| `web/`, `web_src/` | the web page (built) and its source code (React); open-source parts in `web/CREDITS.md` |
+
+## New web page
+
+The same four tabs and the same results as `app.py`, with a new interface: removed sentences are struck out in the answer
+of Qwen, and a chart shows the score of each sentence next to the limit.
+
+- **Google Colab**: open `demo/CiteRight_Demo.ipynb`, check that a T4 GPU is selected and choose *Runtime > Run all*. The last
+  cell prints the link after about 1 minute and `READY` after about 3 minutes, when the models are loaded. The notebook
+  contains its own copy of the page.
+- **Your own machine**: `python demo/web_app.py` (same requirements and options as `app.py`).
+
+The next sections describe `app.py`.
 
 ## How to start it
 
